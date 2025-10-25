@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Aniversário</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --accent: #FFD700;
+            --text: #2C1810;
+            --light: #FFF8F0;
+            --shadow: rgba(139, 69, 19, 0.15);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .invitation-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--light);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px var(--shadow);
+            position: relative;
+            animation: cardEntrance 1s ease-out;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo-section {
+            width: 100%;
+            min-height: 280px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .adaptive-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .content-section {
+            padding: 30px 25px;
+        }
+
+        .personal-message {
+            background: linear-gradient(135deg, #FAF3E8 0%, #F5E6D3 100%);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .message-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .details-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(139, 69, 19, 0.08);
+        }
+
+        .detail-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .icon-container {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .detail-content {
+            flex: 1;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            color: var(--text);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .address-link {
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 2px 0;
+            border-bottom: 1px dashed transparent;
+        }
+
+        .address-link:hover {
+            color: var(--secondary);
+            border-bottom-color: var(--secondary);
+        }
+
+        /* Seção de Valores */
+        .pricing-section {
+            background: linear-gradient(135deg, #FFF8F0 0%, #FAF3E8 100%);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 2px solid var(--accent);
+        }
+
+        .pricing-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .pricing-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pricing-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .pricing-name {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .pricing-value {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .action-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.6);
+        }
+
+        .card-footer {
+            padding: 20px 25px;
+            text-align: center;
+            background: linear-gradient(135deg, #FAF3E8 0%, #F5E6D3 100%);
+            border-top: 1px solid rgba(139, 69, 19, 0.1);
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .floating-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .decoration-item {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        .decoration-item:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .decoration-item:nth-child(2) {
+            top: 15%;
+            right: 8%;
+            animation-delay: -5s;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(120deg); }
+            66% { transform: translateY(8px) rotate(240deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .invitation-card {
+                max-width: 100%;
+                border-radius: 20px;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .content-section {
+                padding: 20px 15px;
+            }
+            
+            .card-header {
+                padding: 30px 20px;
+            }
+            
+            .photo-section {
+                min-height: 220px;
+            }
+            
+            .pricing-item {
+                padding: 10px 12px;
+            }
+            
+            .pricing-name {
+                font-size: 0.9rem;
+            }
+            
+            .pricing-value {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Áudio para música de fundo (oculto) -->
+    <audio id="birthdayMusic" loop autoplay>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mp3">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <div class="invitation-card">
+        <div class="floating-decoration">
+            <div class="decoration-item">🎉</div>
+            <div class="decoration-item">🎂</div>
+        </div>
+        
+        <div class="card-header">
+            <h1 class="main-title">Convite Especial</h1>
+            <p class="subtitle">Celebre comigo este momento único</p>
+        </div>
+        
+        <div class="photo-section">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                 alt="Fornalha Pizzaria" 
+                 class="adaptive-photo">
+        </div>
+        
+        <div class="content-section">
+            <div class="personal-message">
+                <p class="message-text">"Sua presença tornará este momento ainda mais especial e significativo."</p>
+            </div>
+            
+            <div class="details-container">
+                <div class="detail-item">
+                    <div class="icon-container">
+                        <i class="far fa-calendar-alt"></i>
+                    </div>
+                    <div class="detail-content">
+                        <div class="detail-label">Data</div>
+                        <div class="detail-value">29 de Outubro de 2025</div>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="icon-container">
+                        <i class="far fa-clock"></i>
+                    </div>
+                    <div class="detail-content">
+                        <div class="detail-label">Horário</div>
+                        <div class="detail-value">19:00 horas</div>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="icon-container">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="detail-content">
+                        <div class="detail-label">Local</div>
+                        <div class="detail-value">Fornalha Pizzaria</div>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="icon-container">
+                        <i class="fas fa-map-pin"></i>
+                    </div>
+                    <div class="detail-content">
+                        <div class="detail-label">Endereço</div>
+                        <div class="detail-value">
+                            <span class="address-link" id="addressLink">
+                                R. Maestro Carlos Frank, 1641 - Boqueirão, Curitiba - PR
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Valores -->
+            <div class="pricing-section">
+                <h3 class="pricing-title">💫 Valores Especiais</h3>
+                <div class="pricing-items">
+                    <div class="pricing-item">
+                        <span class="pricing-name">🎯 Individual</span>
+                        <span class="pricing-value">R$ 59,90</span>
+                    </div>
+                    <div class="pricing-item">
+                        <span class="pricing-name">👫 Casal</span>
+                        <span class="pricing-value">R$ 114,90</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="action-button" id="whatsappBtn">
+                <i class="fab fa-whatsapp"></i> Confirmar Presença
+            </button>
+        </div>
+        
+        <div class="card-footer">
+            <p class="footer-text">Sua presença será honrada</p>
+            <p class="signature">Atenciosamente, Emmanuel</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const addressLink = document.getElementById('addressLink');
+            const birthdayMusic = document.getElementById('birthdayMusic');
+
+            // WhatsApp - Confirmar presença
+            whatsappBtn.addEventListener('click', function() {
+                const message = `Prezado Emmanuel,\n\nÉ com grande satisfação que confirmo minha presença em sua celebração de aniversário na Fornalha Pizzaria.`;
+                
+                const phoneNumber = "5541988063503";
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+                window.open(whatsappURL, '_blank');
+            });
+
+            // Endereço - Abrir Google Maps
+            addressLink.addEventListener('click', function() {
+                const address = "R. Maestro Carlos Frank, 1641 - Boqueirão, Curitiba - PR, 81750-323";
+                const encodedAddress = encodeURIComponent(address);
+                const mapsURL = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+                window.open(mapsURL, '_blank');
+            });
+
+            // Efeito de digitação no título
+            const title = document.querySelector('.main-title');
+            const originalText = title.innerHTML;
+            title.innerHTML = '';
+            
+            let i = 0;
+            const typeWriter = setInterval(() => {
+                if (i < originalText.length) {
+                    title.innerHTML += originalText.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeWriter);
+                }
+            }, 120);
+
+            // Iniciar música automaticamente após interação do usuário
+            function startMusic() {
+                birthdayMusic.play().catch(e => {
+                    console.log('Reprodução automática bloqueada. Aguardando interação...');
+                });
+                document.removeEventListener('click', startMusic);
+            }
+
+            birthdayMusic.play().catch(() => {
+                document.addEventListener('click', startMusic);
+            });
+        });
+    </script>
+</body>
+</html>
